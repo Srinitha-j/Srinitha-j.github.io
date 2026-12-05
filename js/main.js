@@ -1,6 +1,6 @@
 (() => {
   const {
-    PortraitStudio,
+    HeroShowcase,
     Widgets: {
       initBackgroundConstellation,
       initRetinoLab,
@@ -223,7 +223,7 @@
     try { initSkills(); } catch (e) { console.error(e); }
     try { initRevealAndCounters(); } catch (e) { console.error(e); }
     try { initInteractions(); } catch (e) { console.error(e); }
-    try { new PortraitStudio(); } catch (e) { console.error(e); }
+    try { new HeroShowcase(); } catch (e) { console.error(e); }
     try { initRetinoLab(); } catch (e) { console.error(e); }
     try { initTelemetryLab(); } catch (e) { console.error(e); }
     try {

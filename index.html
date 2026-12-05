@@ -69,7 +69,7 @@
 
           <p class="hero-subtitle">
             I’m <strong>Srinitha J</strong> — building Explainable AI clinical workflows, AI-powered educational games,
-            and real-time visual analytics dashboards. Sweep across my interactive portrait prism on the right or explore
+            and real-time visual analytics dashboards. Interact with my 3D Neural Sphere on the right or explore
             the live AI labs below.
           </p>
 
@@ -95,58 +95,54 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE PORTRAIT PRISM SHOWCASE -->
+        <!-- INTERACTIVE 3D NEURAL SHOWCASE -->
         <div class="stage-wrapper reveal visible">
-          <div class="prism-card" id="prism-card">
+          <div class="prism-card" id="hero-viz-card">
             <div class="stage-topbar">
               <div class="stage-tag">
                 <span class="live-dot"></span>
-                <span id="prism-hud-label">PRISM SPLIT · DRAG OR HOVER</span>
+                <span id="hero-viz-label">3D NEURAL SPHERE · INTERACTIVE</span>
               </div>
               <span class="hud-version">XAI // v2.6</span>
             </div>
 
-            <div class="prism-viewport" id="prism-viewport" data-prism-mode="prism-split">
-              <!-- Base Original Portrait -->
-              <img class="prism-img prism-base" src="assets/srinitha-portrait.jpg" alt="Srinitha J studio portrait" />
+            <div class="prism-viewport hero-viz-viewport">
+              <canvas id="hero-viz-canvas"></canvas>
 
-              <!-- Innovative AI Edited Layer (Clipped by Split Slider or Neural Lens) -->
-              <div class="prism-layer-edited" id="prism-layer-edited">
-                <img id="prism-edited-img" class="prism-img" src="assets/srinitha-cyber.jpg" alt="Srinitha J futuristic data prism edit" />
+              <!-- Live Telemetry Console Mode -->
+              <div id="hero-terminal" class="hero-terminal hidden">
+                <div class="term-line"><span class="term-prompt">$</span> init profile --name="Srinitha J" --loc="Coimbatore"</div>
+                <div class="term-line ok">[OK] Amrita Vishwa Vidyapeetham · M.Sc. Data Science (CGPA 7.24)</div>
+                <div class="term-line"><span class="term-prompt">$</span> run retinoxai --gate=FundaQ-8 --xai=Grad-CAM</div>
+                <div class="term-line info">[INFO] Digital-twin workflow online (MATLAB / Simulink)</div>
+                <div class="term-line"><span class="term-prompt">$</span> deploy curio --agents=MCP --voice=HumanProsody</div>
+                <div class="term-line gold">[AWARD] 2nd Runner-Up (3rd Place) / 220+ Teams · NitroStack 2026</div>
+                <div class="term-line"><span class="term-prompt">$</span> present --conf=INNO-GE-BEHS-2K26</div>
+                <div class="term-line ok">[PAPER] Real-time Industrial Energy Anomaly Analytics</div>
+                <div class="term-line"><span class="term-prompt">$</span> status --internship="INSPIRE Softech Solutions"</div>
+                <div class="term-line info">[DONE] Unified Data Analytics · Python · SQL · Power BI</div>
               </div>
-
-              <!-- Split Slider Handle -->
-              <div class="prism-divider" id="prism-divider" aria-hidden="true">
-                <span class="prism-handle">⇆</span>
-              </div>
-
-              <!-- XAI Circular Lens Reticle -->
-              <div class="prism-lens" id="prism-lens" aria-hidden="true"></div>
-
-              <!-- Particle & Laser Canvas Overlay -->
-              <canvas id="prism-fx-canvas" aria-hidden="true"></canvas>
 
               <!-- Futuristic Corner Brackets -->
               <div class="hud-corners" aria-hidden="true">
                 <span></span><span></span><span></span><span></span>
               </div>
 
-              <!-- Floating Parallax Telemetry Badges -->
+              <!-- Floating Telemetry Badges -->
               <div class="orbital-chip chip-tl">RetinoXAI · Grad-CAM</div>
               <div class="orbital-chip chip-tr">Curio · AI Agents &amp; MCP</div>
               <div class="orbital-chip chip-bl">Power BI · Python · SQL</div>
             </div>
 
-            <!-- Portrait Visual Edit Dropdown Controls -->
+            <!-- Interactive Showcase Mode Dropdown -->
             <div class="stage-controls">
               <div class="prism-controls-row">
                 <label class="stage-select-box">
-                  <span class="select-lbl">INNOVATIVE PORTRAIT EDIT MODE</span>
-                  <select id="portrait-mode-select" class="stage-select" aria-label="Select Innovative Portrait Edit">
-                    <option value="prism-split" selected>Prism Split-Reality (Original ⇆ Cyber Edit)</option>
-                    <option value="neural-lens">XAI Neural Blueprint Lens (Hover to Scan)</option>
-                    <option value="holo-3d">3D Hologram Depth + Laser Telemetry</option>
-                    <option value="editorial">Pure Studio Portrait + Ambient Rim</option>
+                  <span class="select-lbl">INTERACTIVE VISUALIZER MODE</span>
+                  <select id="hero-viz-select" class="stage-select" aria-label="Select Visualizer Mode">
+                    <option value="neural-orb" selected>3D Neural Sphere (Move Cursor to Rotate)</option>
+                    <option value="skill-radar">Capability Radar (Data Science &amp; AI)</option>
+                    <option value="terminal">Live Resume Telemetry Console</option>
                   </select>
                 </label>
               </div>
@@ -476,7 +472,7 @@
     <p>Crafted for <strong>Srinitha J</strong> · Kinetic Portfolio &amp; Interactive AI Showcase · 2026</p>
   </footer>
 
-  <script defer src="js/portraitStudio.js"></script>
+  <script defer src="js/heroCanvas.js"></script>
   <script defer src="js/widgets.js"></script>
   <script defer src="js/main.js"></script>
 </body>

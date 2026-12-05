@@ -1,7 +1,8 @@
-// Interactive Labs & Background Particle Constellation
-window.Portfolio = window.Portfolio || {};
+(() => {
+  // Interactive Labs & Background Particle Constellation
+  window.Portfolio = window.Portfolio || {};
 
-function initBackgroundConstellation() {
+  function initBackgroundConstellation() {
   const canvas = document.getElementById('bg-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -32,48 +33,61 @@ function initBackgroundConstellation() {
     mouse.y = e.clientY;
   });
 
-  function frame() {
-    ctx.clearRect(0, 0, w, h);
-    const pts = nodes.map((n) => {
-      n.x = (n.x + n.vx + 1) % 1;
-      n.y = (n.y + n.vy + 1) % 1;
-      return { x: n.x * w, y: n.y * h, r: n.r };
-    });
-
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i];
-      for (let j = i + 1; j < pts.length; j++) {
-        const b = pts[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 135) {
-          ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - dist / 135) * 0.14})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (md < 160) {
-        ctx.strokeStyle = `rgba(255, 61, 139, ${(1 - md / 160) * 0.35})`;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fill();
+    function themeColors() {
+      const s = getComputedStyle(document.documentElement);
+      return {
+        c1: (s.getPropertyValue('--accent') || '#00f5d4').trim(),
+        c2: (s.getPropertyValue('--accent-2') || '#ff3d8b').trim(),
+      };
     }
 
-    requestAnimationFrame(frame);
-  }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const { c1, c2 } = themeColors();
+      const pts = nodes.map((n) => {
+        n.x = (n.x + n.vx + 1) % 1;
+        n.y = (n.y + n.vy + 1) % 1;
+        return { x: n.x * w, y: n.y * h, r: n.r };
+      });
+
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.globalAlpha = (1 - dist / 135) * 0.18;
+            ctx.strokeStyle = c1;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 160) {
+          ctx.globalAlpha = (1 - md / 160) * 0.4;
+          ctx.strokeStyle = c2;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 0.52;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(frame);
+    }
   requestAnimationFrame(frame);
 }
 
@@ -445,9 +459,10 @@ function initCurioMiniGame(onCollect) {
   requestAnimationFrame(loop);
 }
 
-window.Portfolio.Widgets = {
-  initBackgroundConstellation,
-  initRetinoLab,
-  initTelemetryLab,
-  initCurioMiniGame,
-};
+  window.Portfolio.Widgets = {
+    initBackgroundConstellation,
+    initRetinoLab,
+    initTelemetryLab,
+    initCurioMiniGame,
+  };
+})();

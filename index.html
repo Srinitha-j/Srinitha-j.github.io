@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="climax">
+<html lang="en" data-theme="scene-neon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,16 +11,8 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Intro Curtain Reveal -->
-  <div id="curtain" class="curtain" aria-hidden="true">
-    <div class="curtain-inner">
-      <div class="curtain-badge">SCENE CLIMAX EDITION // 2026</div>
-      <div class="curtain-name">SRINITHA J</div>
-      <div class="curtain-bar"><span id="curtain-progress"></span></div>
-    </div>
-  </div>
-
-  <!-- Background Particle Constellation & Cursor Glow -->
+  <!-- Background Aurora, Particle Constellation & Cursor Glow -->
+  <div class="bg-aurora" aria-hidden="true"></div>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -33,7 +25,7 @@
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#hero" class="nav-link active">Stage</a>
+      <a href="#hero" class="nav-link active">Home</a>
       <a href="#about" class="nav-link">Profile</a>
       <a href="#projects" class="nav-link">Projects</a>
       <a href="#labs" class="nav-link">Live Labs</a>
@@ -44,23 +36,26 @@
     </nav>
 
     <div class="header-actions">
-      <div class="theme-pills" role="group" aria-label="Stage theme">
-        <button class="theme-pill active" data-set-theme="climax" title="Climax Neon Stage">Climax</button>
-        <button class="theme-pill" data-set-theme="datalab" title="Data Lab Cyan">Data Lab</button>
-        <button class="theme-pill" data-set-theme="arcade" title="Retro Arcade Gold">Arcade</button>
-      </div>
-      <button id="header-beat-btn" class="beat-toggle-mini" type="button" title="Toggle Beat & Dance Sync">
-        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="beat-label">Beat Off</span>
-      </button>
+      <label class="theme-select-wrap" title="Switch Background Theme">
+        <span class="theme-select-icon">🎨</span>
+        <select id="bg-theme-select" class="theme-select" aria-label="Background Theme">
+          <option value="scene-neon" selected>Theme: Neon Prism</option>
+          <option value="sunset-gold">Theme: Cinema Sunset</option>
+          <option value="cyber-matrix">Theme: Cyber Data</option>
+          <option value="velvet-royal">Theme: Royal Velvet</option>
+        </select>
+      </label>
+      <a href="#labs" class="beat-toggle-mini" style="text-decoration:none;">
+        <span>Live Labs ⚡</span>
+      </a>
     </div>
   </header>
 
   <main>
-    <!-- HERO + CHOREOGRAPHED DANCE STAGE -->
+    <!-- HERO + INTERACTIVE IDENTITY PRISM -->
     <section id="hero" class="hero section">
       <div class="hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal visible">
           <div class="status-pill">
             <span class="pulse-ring"></span>
             <span>Coimbatore, India · M.Sc. Data Science (4th Yr)</span>
@@ -74,97 +69,86 @@
 
           <p class="hero-subtitle">
             I’m <strong>Srinitha J</strong> — building Explainable AI clinical workflows, AI-powered educational games,
-            and real-time visual analytics dashboards. Scroll down for interactive labs, or hit
-            <strong>Drop the Beat</strong> to watch the stage come alive.
+            and real-time visual analytics dashboards. Sweep across my interactive portrait prism on the right or explore
+            the live AI labs below.
           </p>
 
           <div class="hero-metrics">
             <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="7.24" data-decimals="2">0</span>
+              <span class="metric-val" data-count="7.24" data-decimals="2">7.24</span>
               <span class="metric-lbl">CGPA / 10</span>
             </div>
             <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="3" data-suffix="rd">0</span>
+              <span class="metric-val" data-count="3" data-suffix="rd">3rd</span>
               <span class="metric-lbl">Hackathon / 220+ Teams</span>
             </div>
             <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="2026" data-decimals="0">0</span>
+              <span class="metric-val" data-count="2026" data-decimals="0">2026</span>
               <span class="metric-lbl">Conference Paper</span>
             </div>
           </div>
 
           <div class="hero-cta">
-            <button id="hero-beat-btn" class="btn btn-primary" type="button" data-magnetic>
-              <span class="btn-icon">▶</span>
-              <span>Drop the Beat</span>
-            </button>
-            <a href="#projects" class="btn btn-ghost" data-magnetic>Explore Projects ↓</a>
-            <a href="https://youtube.com/shorts/amoSiADXWl0?si=QUkJpjr0EmnPaoVY" target="_blank" rel="noopener" class="btn btn-outline" data-magnetic>
-              Dance Inspo Short ↗
-            </a>
+            <a href="#projects" class="btn btn-primary" data-magnetic>Explore Projects ↓</a>
+            <a href="#labs" class="btn btn-ghost" data-magnetic>Try Live AI Labs ⚡</a>
+            <a href="#contact" class="btn btn-outline" data-magnetic>Connect ↗</a>
           </div>
         </div>
 
-        <!-- INTERACTIVE CHOREOGRAPHED DANCE STAGE -->
-        <div class="stage-wrapper reveal">
-          <div class="stage-card" id="stage-card">
+        <!-- INTERACTIVE PORTRAIT PRISM SHOWCASE -->
+        <div class="stage-wrapper reveal visible">
+          <div class="prism-card" id="prism-card">
             <div class="stage-topbar">
               <div class="stage-tag">
                 <span class="live-dot"></span>
-                <span>CHOREO ENGINE · SCENE CLIMAX VIBE</span>
+                <span id="prism-hud-label">PRISM SPLIT · DRAG OR HOVER</span>
               </div>
-              <div class="stage-view-switch">
-                <button id="mode-dance-btn" class="view-chip active" type="button">Dance Stage</button>
-                <button id="mode-photo-btn" class="view-chip" type="button">Portrait</button>
-              </div>
+              <span class="hud-version">XAI // v2.6</span>
             </div>
 
-            <!-- Dance Canvas Viewport -->
-            <div class="stage-viewport" id="stage-viewport">
-              <div class="spotlight spotlight-left"></div>
-              <div class="spotlight spotlight-right"></div>
-              <canvas id="stage-fx-canvas" aria-hidden="true"></canvas>
+            <div class="prism-viewport" id="prism-viewport" data-prism-mode="prism-split">
+              <!-- Base Original Portrait -->
+              <img class="prism-img prism-base" src="assets/srinitha-portrait.jpg" alt="Srinitha J studio portrait" />
 
-              <!-- Dancer Sprite Stack (with ghost trails + floor reflection) -->
-              <div id="dancer-rig" class="dancer-rig" title="Click Srinitha for a Climax Hype Burst!">
-                <img id="ghost-cyan" class="dancer-ghost ghost-cyan" src="assets/dance/pose1.png" alt="" aria-hidden="true" />
-                <img id="ghost-pink" class="dancer-ghost ghost-pink" src="assets/dance/pose1.png" alt="" aria-hidden="true" />
-                <img id="dancer-main" class="dancer-main" src="assets/dance/pose1.png" alt="Srinitha J dancing in animated climax choreography" />
-                <div class="dancer-floor-glow"></div>
-                <img id="dancer-reflection" class="dancer-reflection" src="assets/dance/pose1.png" alt="" aria-hidden="true" />
+              <!-- Innovative AI Edited Layer (Clipped by Split Slider or Neural Lens) -->
+              <div class="prism-layer-edited" id="prism-layer-edited">
+                <img id="prism-edited-img" class="prism-img" src="assets/srinitha-cyber.jpg" alt="Srinitha J futuristic data prism edit" />
               </div>
 
-              <!-- Original Portrait Overlay (togglable) -->
-              <div id="portrait-view" class="portrait-view hidden">
-                <div class="portrait-frame">
-                  <img src="assets/srinitha-portrait.jpg" alt="Srinitha J portrait" />
-                  <div class="portrait-caption">
-                    <strong>Srinitha J</strong>
-                    <span>Amrita Vishwa Vidyapeetham · Data Science</span>
-                  </div>
-                </div>
+              <!-- Split Slider Handle -->
+              <div class="prism-divider" id="prism-divider" aria-hidden="true">
+                <span class="prism-handle">⇆</span>
               </div>
 
-              <div id="hype-toast" class="hype-toast" aria-live="polite">CLIMAX STEP!</div>
+              <!-- XAI Circular Lens Reticle -->
+              <div class="prism-lens" id="prism-lens" aria-hidden="true"></div>
+
+              <!-- Particle & Laser Canvas Overlay -->
+              <canvas id="prism-fx-canvas" aria-hidden="true"></canvas>
+
+              <!-- Futuristic Corner Brackets -->
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+
+              <!-- Floating Parallax Telemetry Badges -->
+              <div class="orbital-chip chip-tl">RetinoXAI · Grad-CAM</div>
+              <div class="orbital-chip chip-tr">Curio · AI Agents &amp; MCP</div>
+              <div class="orbital-chip chip-bl">Power BI · Python · SQL</div>
             </div>
 
-            <!-- Dance Controls Dock -->
+            <!-- Portrait Visual Edit Dropdown Controls -->
             <div class="stage-controls">
-              <div class="routine-row">
-                <button class="routine-btn active" data-routine="climax" type="button">Climax Hook</button>
-                <button class="routine-btn" data-routine="groove" type="button">Victory Groove</button>
-                <button class="routine-btn" data-routine="bounce" type="button">Beat Bounce</button>
-                <button class="routine-btn" data-routine="freestyle" type="button">Freestyle</button>
-              </div>
-
-              <div class="tempo-row">
-                <button id="play-pause-dance" class="ctrl-icon-btn" type="button" title="Play / Pause Choreography">⏸</button>
-                <label class="bpm-control">
-                  <span>TEMPO</span>
-                  <input id="bpm-slider" type="range" min="88" max="156" value="126" />
-                  <strong id="bpm-value">126 BPM</strong>
+              <div class="prism-controls-row">
+                <label class="stage-select-box">
+                  <span class="select-lbl">INNOVATIVE PORTRAIT EDIT MODE</span>
+                  <select id="portrait-mode-select" class="stage-select" aria-label="Select Innovative Portrait Edit">
+                    <option value="prism-split" selected>Prism Split-Reality (Original ⇆ Cyber Edit)</option>
+                    <option value="neural-lens">XAI Neural Blueprint Lens (Hover to Scan)</option>
+                    <option value="holo-3d">3D Hologram Depth + Laser Telemetry</option>
+                    <option value="editorial">Pure Studio Portrait + Ambient Rim</option>
+                  </select>
                 </label>
-                <button id="confetti-btn" class="ctrl-icon-btn" type="button" title="Trigger Stage Burst">✨</button>
               </div>
             </div>
           </div>
@@ -485,18 +469,6 @@
     </section>
   </main>
 
-  <!-- FLOATING MINI-DANCER COMPANION (Visible when scrolled past hero) -->
-  <aside id="mini-dancer" class="mini-dancer hidden" aria-label="Mini dancing companion">
-    <button id="mini-close" class="mini-close" type="button" title="Minimize dancer">×</button>
-    <div class="mini-stage" id="mini-stage-click" title="Click to jump back to main stage">
-      <img id="mini-dancer-img" src="assets/dance/pose1.png" alt="Mini dancing Srinitha" />
-    </div>
-    <div class="mini-caption">
-      <span class="mini-dot"></span>
-      <span id="mini-status">Vibing · 126 BPM</span>
-    </div>
-  </aside>
-
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -504,8 +476,7 @@
     <p>Crafted for <strong>Srinitha J</strong> · Kinetic Portfolio &amp; Interactive AI Showcase · 2026</p>
   </footer>
 
-  <script defer src="js/audio.js"></script>
-  <script defer src="js/danceStage.js"></script>
+  <script defer src="js/portraitStudio.js"></script>
   <script defer src="js/widgets.js"></script>
   <script defer src="js/main.js"></script>
 </body>

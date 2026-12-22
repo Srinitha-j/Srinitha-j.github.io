@@ -2,7 +2,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function initParticleFooter() {
-    const sec = document.getElementById('pf-dune-footer');
+    const sec = document.getElementById('pf-dune-hero') || document.getElementById('pf-dune-footer');
     const canvas = document.getElementById('pf-dune-canvas');
     if (!sec || !canvas) return;
 
@@ -84,15 +84,20 @@
       window.gsap.set([words, fades], { autoAlpha: 0 });
     }
 
-    new IntersectionObserver(
-      (entries, obs) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          playIntro();
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    ).observe(sec);
+    const portalEl = document.getElementById('opening-portal');
+    if (portalEl && portalEl.style.display !== 'none') {
+      window.addEventListener('portfolio:entered', playIntro, { once: true });
+    } else {
+      new IntersectionObserver(
+        (entries, obs) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            playIntro();
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.1 }
+      ).observe(sec);
+    }
 
     // Smooth pointer ripple & repulsion
     const qx = hasGsap ? window.gsap.quickTo(state, 'ptrX', { duration: 0.35, ease: 'power3.out' }) : (v) => { state.ptrX = v; };

@@ -18,6 +18,7 @@
     if (reduceMotion) {
       portal.remove();
       document.body.classList.remove('portal-locked');
+      window.dispatchEvent(new CustomEvent('portfolio:entered'));
       return;
     }
 
@@ -69,6 +70,7 @@
       document.body.classList.remove('portal-locked');
       portal.style.display = 'none';
       portal.setAttribute('aria-hidden', 'true');
+      window.dispatchEvent(new CustomEvent('portfolio:entered'));
     }
 
     function triggerEnter(e) {

@@ -234,8 +234,8 @@
       console.error(e);
     }
     try {
-      if (typeof window.Portfolio.initRingTunnelFooter === 'function') {
-        window.Portfolio.initRingTunnelFooter();
+      if (typeof window.Portfolio.initOpeningPortal === 'function') {
+        window.Portfolio.initOpeningPortal();
       }
     } catch (e) {
       console.error(e);

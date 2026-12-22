@@ -8,9 +8,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=17" />
+  <link rel="stylesheet" href="css/styles.css?v=18" />
 </head>
-<body>
+<body class="portal-locked">
+  <!-- Interactive Opening Spiral Portal -->
+  <div id="opening-portal" class="opening-portal" role="dialog" aria-modal="true" aria-label="Interactive portfolio entrance" tabindex="0">
+    <canvas id="portal-tunnel-canvas" aria-hidden="true"></canvas>
+    <div class="portal-fallback" aria-hidden="true"></div>
+
+    <!-- Split-door halves carrying the left & right halves of the name for the break-in-two transition -->
+    <div class="portal-door portal-door-left" aria-hidden="true">
+      <div class="portal-door-content">
+        <span class="portal-name-half">SRINITHA J</span>
+      </div>
+    </div>
+    <div class="portal-door portal-door-right" aria-hidden="true">
+      <div class="portal-door-content">
+        <span class="portal-name-half">SRINITHA J</span>
+      </div>
+    </div>
+
+    <div class="portal-seam" aria-hidden="true"></div>
+
+    <div class="portal-center">
+      <div class="portal-prompt">
+        <span class="portal-ring-dot" aria-hidden="true"></span>
+        <span>TOUCH OR CLICK SPIRAL TO ENTER</span>
+      </div>
+      <div class="portal-name-wrap">
+        <div class="portal-name">SRINITHA J</div>
+        <div class="portal-role">DATA SCIENCE · EXPLAINABLE AI</div>
+      </div>
+    </div>
+
+    <button type="button" class="portal-skip">Skip →</button>
+  </div>
+
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Navigation Header -->
@@ -461,80 +494,17 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <section id="vantor-footer" class="vt-footer-section" aria-label="Call to action and site footer">
-    <canvas id="vt-tunnel-canvas" aria-hidden="true"></canvas>
-    <div class="vt-fallback" aria-hidden="true"></div>
-
-    <footer class="vt-inner container">
-      <div class="vt-cta-block">
-        <span class="vt-eyebrow">08 // READY TO COLLABORATE</span>
-        <h2 class="vt-headline">Start building on <span>Explainable AI</span></h2>
-        <p class="vt-subcopy">
-          From RetinoXAI digital twins to MCP-powered AI agents and industrial visual analytics — let’s build data-driven systems that ship with clarity.
-        </p>
-        <div class="vt-cta-row">
-          <a href="mailto:jsrinitha05@gmail.com" class="vt-cta-btn vt-cta-primary">Start a conversation ↗</a>
-          <button id="vt-copy-email" type="button" class="vt-cta-btn vt-cta-ghost">Copy jsrinitha05@gmail.com</button>
-          <a href="https://github.com/Srinitha-j" target="_blank" rel="noopener" class="vt-cta-btn vt-cta-ghost">GitHub @Srinitha-j ↗</a>
-        </div>
-      </div>
-
-      <div class="vt-cols">
-        <div class="vt-col">
-          <span class="vt-col-label"><i>00</i>Say hello</span>
-          <a class="vt-mail" href="mailto:jsrinitha05@gmail.com">jsrinitha05@gmail.com</a>
-          <p class="vt-meta">+91 9952313242<br>Coimbatore, India · IST</p>
-        </div>
-
-        <nav class="vt-col" aria-label="Portfolio sections">
-          <span class="vt-col-label"><i>01</i>Portfolio</span>
-          <ul>
-            <li><a href="#hero">Overview</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#labs">Live Labs</a></li>
-            <li><a href="#experience">Experience</a></li>
-          </ul>
-        </nav>
-
-        <nav class="vt-col" aria-label="Focus areas">
-          <span class="vt-col-label"><i>02</i>Focus Areas</span>
-          <ul>
-            <li><a href="#projects">RetinoXAI &amp; Grad-CAM</a></li>
-            <li><a href="#projects">Curio AI Agents &amp; MCP</a></li>
-            <li><a href="#skills">Skill Matrix</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-          </ul>
-        </nav>
-
-        <div class="vt-col vt-theme-builder" aria-label="Theme builder">
-          <span class="vt-col-label"><i>03</i>Theme Builder</span>
-          <div class="vt-theme-pills">
-            <button type="button" class="vt-theme-pill active" data-vt-theme="mono-dark">Black (Dark)</button>
-            <button type="button" class="vt-theme-pill" data-vt-theme="mono-light">White (Light)</button>
-          </div>
-          <label class="vt-slider-row">
-            <span>Ring Glow</span>
-            <input id="vt-glow-range" type="range" min="0.4" max="1.6" step="0.05" value="1.0">
-          </label>
-          <label class="vt-slider-row">
-            <span>Tunnel Speed</span>
-            <input id="vt-speed-range" type="range" min="0.3" max="2.2" step="0.05" value="1.0">
-          </label>
-        </div>
-      </div>
-
-      <div class="vt-legal">
-        <span>© 2026 SRINITHA J · DATA SCIENCE &amp; EXPLAINABLE AI</span>
-        <span>INTEGRATED M.SC. DATA SCIENCE · AMRITA VISHWA VIDYAPEETHAM</span>
-        <a href="#hero" class="vt-top">Back to top ↑</a>
-      </div>
-    </footer>
-  </section>
+  <footer class="site-footer">
+    <p>
+      Crafted for <strong>Srinitha J</strong> · Data Science &amp; Explainable AI Portfolio · 2026
+      <button id="replay-portal-btn" class="replay-portal-btn" type="button">Replay Opening Spiral ↺</button>
+    </p>
+  </footer>
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script defer src="js/heroCanvas.js?v=17"></script>
-  <script defer src="js/widgets.js?v=17"></script>
-  <script defer src="js/ringTunnelFooter.js?v=17"></script>
-  <script defer src="js/main.js?v=17"></script>
+  <script defer src="js/heroCanvas.js?v=18"></script>
+  <script defer src="js/widgets.js?v=18"></script>
+  <script defer src="js/openingPortal.js?v=18"></script>
+  <script defer src="js/main.js?v=18"></script>
 </body>
 </html>

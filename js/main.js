@@ -233,6 +233,13 @@
     } catch (e) {
       console.error(e);
     }
+    try {
+      if (typeof window.Portfolio.initRingTunnelFooter === 'function') {
+        window.Portfolio.initRingTunnelFooter();
+      }
+    } catch (e) {
+      console.error(e);
+    }
   }
 
   if (document.readyState === 'loading') {

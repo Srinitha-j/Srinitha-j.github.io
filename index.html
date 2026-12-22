@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=15" />
+  <link rel="stylesheet" href="css/styles.css?v=17" />
 </head>
 <body>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -461,12 +461,80 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <footer class="site-footer">
-    <p>Crafted for <strong>Srinitha J</strong> · Kinetic Portfolio &amp; Interactive AI Showcase · 2026</p>
-  </footer>
+  <section id="vantor-footer" class="vt-footer-section" aria-label="Call to action and site footer">
+    <canvas id="vt-tunnel-canvas" aria-hidden="true"></canvas>
+    <div class="vt-fallback" aria-hidden="true"></div>
 
-  <script defer src="js/heroCanvas.js?v=15"></script>
-  <script defer src="js/widgets.js?v=15"></script>
-  <script defer src="js/main.js?v=15"></script>
+    <footer class="vt-inner container">
+      <div class="vt-cta-block">
+        <span class="vt-eyebrow">08 // READY TO COLLABORATE</span>
+        <h2 class="vt-headline">Start building on <span>Explainable AI</span></h2>
+        <p class="vt-subcopy">
+          From RetinoXAI digital twins to MCP-powered AI agents and industrial visual analytics — let’s build data-driven systems that ship with clarity.
+        </p>
+        <div class="vt-cta-row">
+          <a href="mailto:jsrinitha05@gmail.com" class="vt-cta-btn vt-cta-primary">Start a conversation ↗</a>
+          <button id="vt-copy-email" type="button" class="vt-cta-btn vt-cta-ghost">Copy jsrinitha05@gmail.com</button>
+          <a href="https://github.com/Srinitha-j" target="_blank" rel="noopener" class="vt-cta-btn vt-cta-ghost">GitHub @Srinitha-j ↗</a>
+        </div>
+      </div>
+
+      <div class="vt-cols">
+        <div class="vt-col">
+          <span class="vt-col-label"><i>00</i>Say hello</span>
+          <a class="vt-mail" href="mailto:jsrinitha05@gmail.com">jsrinitha05@gmail.com</a>
+          <p class="vt-meta">+91 9952313242<br>Coimbatore, India · IST</p>
+        </div>
+
+        <nav class="vt-col" aria-label="Portfolio sections">
+          <span class="vt-col-label"><i>01</i>Portfolio</span>
+          <ul>
+            <li><a href="#hero">Overview</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#labs">Live Labs</a></li>
+            <li><a href="#experience">Experience</a></li>
+          </ul>
+        </nav>
+
+        <nav class="vt-col" aria-label="Focus areas">
+          <span class="vt-col-label"><i>02</i>Focus Areas</span>
+          <ul>
+            <li><a href="#projects">RetinoXAI &amp; Grad-CAM</a></li>
+            <li><a href="#projects">Curio AI Agents &amp; MCP</a></li>
+            <li><a href="#skills">Skill Matrix</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+          </ul>
+        </nav>
+
+        <div class="vt-col vt-theme-builder" aria-label="Theme builder">
+          <span class="vt-col-label"><i>03</i>Theme Builder</span>
+          <div class="vt-theme-pills">
+            <button type="button" class="vt-theme-pill active" data-vt-theme="mono-dark">Black (Dark)</button>
+            <button type="button" class="vt-theme-pill" data-vt-theme="mono-light">White (Light)</button>
+          </div>
+          <label class="vt-slider-row">
+            <span>Ring Glow</span>
+            <input id="vt-glow-range" type="range" min="0.4" max="1.6" step="0.05" value="1.0">
+          </label>
+          <label class="vt-slider-row">
+            <span>Tunnel Speed</span>
+            <input id="vt-speed-range" type="range" min="0.3" max="2.2" step="0.05" value="1.0">
+          </label>
+        </div>
+      </div>
+
+      <div class="vt-legal">
+        <span>© 2026 SRINITHA J · DATA SCIENCE &amp; EXPLAINABLE AI</span>
+        <span>INTEGRATED M.SC. DATA SCIENCE · AMRITA VISHWA VIDYAPEETHAM</span>
+        <a href="#hero" class="vt-top">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="js/heroCanvas.js?v=17"></script>
+  <script defer src="js/widgets.js?v=17"></script>
+  <script defer src="js/ringTunnelFooter.js?v=17"></script>
+  <script defer src="js/main.js?v=17"></script>
 </body>
 </html>

@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Srinitha J — Data Scientist, XAI Builder &amp; Kinetic Portfolio</title>
   <meta name="description" content="Interactive animated portfolio of Srinitha J — Integrated M.Sc. Data Science student, Explainable AI researcher, and AI Game Generator builder." />
+  <link rel="preload" as="font" href="fonts/geist-mono.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/kite-hill.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body>
   <!-- Background Aurora, Particle Constellation & Cursor Glow -->
@@ -468,12 +470,73 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <footer class="site-footer">
-    <p>Crafted for <strong>Srinitha J</strong> · Kinetic Portfolio &amp; Interactive AI Showcase · 2026</p>
-  </footer>
+  <!-- WEBGL2 64K PARTICLE FOOTER -->
+  <section id="pf" aria-label="Site footer">
+    <img class="fallback" src="img/kite-hill.webp" alt="" width="1400" height="700" decoding="async" />
+    <canvas aria-hidden="true"></canvas>
 
-  <script defer src="js/heroCanvas.js?v=4"></script>
-  <script defer src="js/widgets.js?v=4"></script>
-  <script defer src="js/main.js?v=4"></script>
+    <footer class="foot">
+      <div class="say">
+        <h2>Every plan needs one <span class="hi">steady</span> line</h2>
+        <p>From raw data to explainable AI and real-time visual analytics — engineered for clarity and impact.</p>
+        <div class="cta">
+          <a class="btn" href="mailto:jsrinitha05@gmail.com">Start a conversation</a>
+          <a class="ul" href="#labs">Explore live labs</a>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="hello">
+          <span class="label"><i>00</i>Say hello</span>
+          <a class="mail ul" href="mailto:jsrinitha05@gmail.com">jsrinitha05@gmail.com</a>
+          <address>Coimbatore, India<br />+91 9952313242</address>
+        </div>
+        <nav aria-label="Portfolio">
+          <span class="label"><i>01</i>Portfolio</span>
+          <ul>
+            <li><a class="ul" href="#about">Profile</a></li>
+            <li><a class="ul" href="#projects">Projects</a></li>
+            <li><a class="ul" href="#labs">Live Labs</a></li>
+            <li><a class="ul" href="#skills">Skills</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Highlights">
+          <span class="label"><i>02</i>Highlights</span>
+          <ul>
+            <li><a class="ul" href="#projects">RetinoXAI</a></li>
+            <li><a class="ul" href="#projects">Curio AI</a></li>
+            <li><a class="ul" href="#experience">Experience</a></li>
+            <li><a class="ul" href="#achievements">Honors</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Connect">
+          <span class="label"><i>03</i>Connect</span>
+          <ul>
+            <li><a class="ul" href="https://github.com/Srinitha-j" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="ul" href="mailto:jsrinitha05@gmail.com">Email</a></li>
+            <li><a class="ul" href="tel:+919952313242">Phone</a></li>
+            <li><a class="ul" href="#contact">Contact Card</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="legal">
+        <span>© 2026 Srinitha J</span>
+        <nav aria-label="Legal">
+          <a href="#hero">Stage</a>
+          <a href="#projects">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="top" href="#hero">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>
+
+  <script defer src="js/heroCanvas.js?v=5"></script>
+  <script defer src="js/widgets.js?v=5"></script>
+  <script defer src="js/main.js?v=5"></script>
+  <script src="_lib/gsap.min.js"></script>
+  <script src="_lib/fx.js"></script>
+  <script src="js/section.js?v=5"></script>
 </body>
 </html>

@@ -2290,3 +2290,287 @@ body.portal-locked {
   background: var(--text);
   color: var(--bg);
 }
+
+/* =========================================================
+   BLACK & WHITE WEBGL PARTICLE FOOTER (KITE & GLOWING DUNE)
+   ========================================================= */
+.pf-footer-section {
+  position: relative;
+  min-height: 680px;
+  overflow: hidden;
+  background: #0b0b0b;
+  color: #f2f2f2;
+  border-top: 1px solid #262626;
+  padding: clamp(80px, 14vh, 150px) 0 clamp(22px, 3vh, 32px);
+  isolation: isolate;
+}
+
+#pf-dune-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pf-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 26% 62%, rgba(242, 242, 242, 0.14) 0%, transparent 55%);
+}
+
+.pf-footer-section.pf-no-gl #pf-dune-canvas {
+  display: none;
+}
+
+.pf-footer-section.pf-no-gl .pf-fallback {
+  opacity: 1;
+}
+
+.pf-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 540px;
+}
+
+.pf-say {
+  align-self: flex-end;
+  width: min(54%, 640px);
+}
+
+.pf-headline {
+  margin: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.6vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #9a9a9a;
+}
+
+.pf-headline .pf-word {
+  display: inline-block;
+}
+
+.pf-headline span {
+  color: #ffffff;
+}
+
+.pf-subcopy {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #a9a9a9;
+}
+
+.pf-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #0b0b0b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.pf-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.pf-link-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #e6e6e6;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.pf-link-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.pf-cols {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+  gap: 28px clamp(16px, 3vw, 44px);
+  margin-top: clamp(56px, 10vh, 110px);
+}
+
+.pf-label {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  margin-bottom: 14px;
+}
+
+.pf-label i {
+  font-style: normal;
+  color: #9e9e9e;
+  margin-right: 7px;
+}
+
+.pf-mail {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 15px;
+  color: #f2f2f2;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  padding-bottom: 2px;
+}
+
+.pf-mail:hover {
+  border-color: #ffffff;
+}
+
+.pf-addr {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #8d8d8d;
+}
+
+.pf-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.pf-col ul a {
+  color: #d6d6d6;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s ease;
+}
+
+.pf-col ul a:hover {
+  color: #ffffff;
+}
+
+.pf-theme-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pf-theme-pill {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #d4d4d4;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pf-theme-pill.active,
+.pf-theme-pill:hover {
+  background: #f2f2f2;
+  color: #0b0b0b;
+  border-color: #f2f2f2;
+}
+
+.pf-slider-row {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #9e9e9e;
+  margin-top: 8px;
+}
+
+.pf-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: #f2f2f2;
+  cursor: pointer;
+}
+
+.pf-legal {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(28px, 4.5vh, 52px);
+  padding-top: 16px;
+  border-top: 1px solid #262626;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.pf-legal nav {
+  display: flex;
+  gap: 20px;
+}
+
+.pf-legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf-legal a:hover {
+  color: #f2f2f2;
+}
+
+.pf-top {
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .pf-say {
+    align-self: stretch;
+    width: auto;
+  }
+  .pf-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pf-cols {
+    grid-template-columns: 1fr;
+  }
+  .pf-legal {
+    grid-template-columns: 1fr;
+  }
+  .pf-top {
+    justify-self: start;
+  }
+}

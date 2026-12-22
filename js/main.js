@@ -240,6 +240,13 @@
     } catch (e) {
       console.error(e);
     }
+    try {
+      if (typeof window.Portfolio.initParticleFooter === 'function') {
+        window.Portfolio.initParticleFooter();
+      }
+    } catch (e) {
+      console.error(e);
+    }
   }
 
   if (document.readyState === 'loading') {

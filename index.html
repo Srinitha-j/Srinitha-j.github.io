@@ -1,479 +1,293 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="scene-neon">
+<html lang="en" data-scene-theme="cyan">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Srinitha J — Data Scientist, XAI Builder &amp; Kinetic Portfolio</title>
-  <meta name="description" content="Interactive animated portfolio of Srinitha J — Integrated M.Sc. Data Science student, Explainable AI researcher, and AI Game Generator builder." />
+  <title>Srinitha J — Explainable AI Core &amp; Data Science Portfolio</title>
+  <meta name="description" content="Cinematic scroll-driven Data Science portfolio of Srinitha J featuring a 126-frame Explainable AI Core assembly, live theme shifts, spec bento, signal pipeline, and auto-typing command field." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 <body>
-  <!-- Background Aurora, Particle Constellation & Cursor Glow -->
-  <div class="bg-aurora" aria-hidden="true"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#specs">Skip to specifications</a>
 
-  <!-- Navigation Header -->
-  <header class="site-header">
-    <a href="#hero" class="brand" data-magnetic>
-      <span class="brand-dot"></span>
-      <span class="brand-text">SRINITHA<span class="accent">.J</span></span>
+  <!-- Sticky Cinematic HUD Header -->
+  <header class="hud-header">
+    <a href="#top" class="hud-brand">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>SRINITHA<span class="accent">.J</span></span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#hero" class="nav-link active">Home</a>
-      <a href="#about" class="nav-link">Profile</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#labs" class="nav-link">Live Labs</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#achievements" class="nav-link">Honors</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
+    <div class="hud-chapter" id="nav-chapter">01 / INGESTION</div>
 
-    <div class="header-actions">
-      <label class="theme-select-wrap" title="Switch Background Theme">
-        <span class="theme-select-icon">🎨</span>
-        <select id="bg-theme-select" class="theme-select" aria-label="Background Theme">
-          <option value="scene-neon" selected>Theme: Neon Prism</option>
-          <option value="sunset-gold">Theme: Cinema Sunset</option>
-          <option value="cyber-matrix">Theme: Cyber Data</option>
-          <option value="velvet-royal">Theme: Royal Velvet</option>
-        </select>
-      </label>
-      <a href="#labs" class="beat-toggle-mini" style="text-decoration:none;">
-        <span>Live Labs ⚡</span>
-      </a>
-    </div>
+    <nav class="hud-nav" aria-label="Primary navigation">
+      <a href="#assembly-track">Core</a>
+      <a href="#specs">Specs</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#command">Command</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <main>
-    <!-- HERO + INTERACTIVE IDENTITY PRISM -->
-    <section id="hero" class="hero section">
-      <div class="hero-grid">
-        <div class="hero-copy reveal visible">
-          <div class="status-pill">
-            <span class="pulse-ring"></span>
-            <span>Coimbatore, India · M.Sc. Data Science (4th Yr)</span>
-          </div>
+  <main id="top">
+    <!-- 126-FRAME SCROLL-DRIVEN EXPLAINABLE AI CORE ASSEMBLY -->
+    <section id="assembly-track" class="assembly-track" aria-label="126-frame Explainable AI model assembly">
+      <div class="assembly-stage">
+        <div class="stage-grid" aria-hidden="true"></div>
+        <canvas id="core-canvas" aria-hidden="true"></canvas>
 
-          <h1 class="hero-title">
-            Turning Raw Data Into
-            <span class="gradient-text" id="typewriter-target">Decision-Ready Insights</span>
-            <span class="caret" aria-hidden="true">|</span>
+        <!-- Minimal Left Editorial Overlay -->
+        <div class="stage-copy">
+          <div class="micro-badge">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>XAI VISION CORE // INTEGRATED M.SC. DATA SCIENCE</span>
+          </div>
+          <h1>
+            Srinitha J
+            <span class="sub">Explainable AI &amp; Decision Systems</span>
           </h1>
-
-          <p class="hero-subtitle">
-            I’m <strong>Srinitha J</strong> — building Explainable AI clinical workflows, AI-powered educational games,
-            and real-time visual analytics dashboards. Interact with my 3D Neural Sphere on the right or explore
-            the live AI labs below.
+          <p class="stage-desc">
+            Scroll to assemble a 126-frame Explainable AI inference core — inspired by my
+            <strong>RetinoXAI</strong> clinical screening workflow, <strong>Curio</strong> agent pipeline, and real-time analytics research.
           </p>
-
-          <div class="hero-metrics">
-            <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="7.24" data-decimals="2">7.24</span>
-              <span class="metric-lbl">CGPA / 10</span>
-            </div>
-            <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="3" data-suffix="rd">3rd</span>
-              <span class="metric-lbl">Hackathon / 220+ Teams</span>
-            </div>
-            <div class="metric-chip tilt-card">
-              <span class="metric-val" data-count="2026" data-decimals="0">2026</span>
-              <span class="metric-lbl">Conference Paper</span>
-            </div>
+          <div class="chapter-card" aria-live="polite">
+            <span class="chap-num" id="chap-num">01 / INGESTION</span>
+            <h2 id="chap-title">Raw Input &amp; FundaQ-8 Gate</h2>
+            <p id="chap-desc">Filtering low-quality signals and retinal scans before they reach inference.</p>
           </div>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary" data-magnetic>Explore Projects ↓</a>
-            <a href="#labs" class="btn btn-ghost" data-magnetic>Try Live AI Labs ⚡</a>
-            <a href="#contact" class="btn btn-outline" data-magnetic>Connect ↗</a>
+          <div class="stage-cta">
+            <a class="btn btn-primary" href="#specs">Inspect Spec Bento ↓</a>
+            <a class="btn btn-ghost" href="#command">Open Command Field</a>
           </div>
         </div>
 
-        <!-- INTERACTIVE 3D NEURAL SHOWCASE -->
-        <div class="stage-wrapper reveal visible">
-          <div class="prism-card" id="hero-viz-card">
-            <div class="stage-topbar">
-              <div class="stage-tag">
-                <span class="live-dot"></span>
-                <span id="hero-viz-label">3D NEURAL SPHERE · INTERACTIVE</span>
-              </div>
-              <span class="hud-version">XAI // v2.6</span>
-            </div>
-
-            <div class="prism-viewport hero-viz-viewport">
-              <canvas id="hero-viz-canvas"></canvas>
-
-              <!-- Live Telemetry Console Mode -->
-              <div id="hero-terminal" class="hero-terminal hidden">
-                <div class="term-line"><span class="term-prompt">$</span> init profile --name="Srinitha J" --loc="Coimbatore"</div>
-                <div class="term-line ok">[OK] Amrita Vishwa Vidyapeetham · M.Sc. Data Science (CGPA 7.24)</div>
-                <div class="term-line"><span class="term-prompt">$</span> run retinoxai --gate=FundaQ-8 --xai=Grad-CAM</div>
-                <div class="term-line info">[INFO] Digital-twin workflow online (MATLAB / Simulink)</div>
-                <div class="term-line"><span class="term-prompt">$</span> deploy curio --agents=MCP --voice=HumanProsody</div>
-                <div class="term-line gold">[AWARD] 2nd Runner-Up (3rd Place) / 220+ Teams · NitroStack 2026</div>
-                <div class="term-line"><span class="term-prompt">$</span> present --conf=INNO-GE-BEHS-2K26</div>
-                <div class="term-line ok">[PAPER] Real-time Industrial Energy Anomaly Analytics</div>
-                <div class="term-line"><span class="term-prompt">$</span> status --internship="INSPIRE Softech Solutions"</div>
-                <div class="term-line info">[DONE] Unified Data Analytics · Python · SQL · Power BI</div>
-              </div>
-
-              <!-- Futuristic Corner Brackets -->
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
-
-              <!-- Floating Telemetry Badges -->
-              <div class="orbital-chip chip-tl">RetinoXAI · Grad-CAM</div>
-              <div class="orbital-chip chip-tr">Curio · AI Agents &amp; MCP</div>
-              <div class="orbital-chip chip-bl">Power BI · Python · SQL</div>
-            </div>
-
-            <!-- Interactive Showcase Mode Dropdown -->
-            <div class="stage-controls">
-              <div class="prism-controls-row">
-                <label class="stage-select-box">
-                  <span class="select-lbl">INTERACTIVE VISUALIZER MODE</span>
-                  <select id="hero-viz-select" class="stage-select" aria-label="Select Visualizer Mode">
-                    <option value="neural-orb" selected>3D Neural Sphere (Move Cursor to Rotate)</option>
-                    <option value="skill-radar">Capability Radar (Data Science &amp; AI)</option>
-                    <option value="terminal">Live Resume Telemetry Console</option>
-                  </select>
-                </label>
-              </div>
-            </div>
+        <!-- Bottom Frame Counter & Scrub Bar -->
+        <div class="stage-hud-bottom">
+          <div class="frame-meta">
+            <span id="frame-readout">FRAME 001 / 126</span>
+            <span class="scroll-hint">Scroll or scrub to assemble</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Kinetic Marquee Strip -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>EXPLAINABLE AI</span><span>◆</span>
-          <span>POWER BI &amp; SQL</span><span>◆</span>
-          <span>AI AGENTS &amp; MCP</span><span>◆</span>
-          <span>PYTHON &amp; DEEP LEARNING</span><span>◆</span>
-          <span>MATLAB &amp; SIMULINK</span><span>◆</span>
-          <span>REAL-TIME VISUAL ANALYTICS</span><span>◆</span>
-          <span>EXPLAINABLE AI</span><span>◆</span>
-          <span>POWER BI &amp; SQL</span><span>◆</span>
-          <span>AI AGENTS &amp; MCP</span><span>◆</span>
-          <span>PYTHON &amp; DEEP LEARNING</span><span>◆</span>
-          <span>MATLAB &amp; SIMULINK</span><span>◆</span>
-          <span>REAL-TIME VISUAL ANALYTICS</span><span>◆</span>
+          <div class="assembly-progress-track" aria-hidden="true">
+            <div id="assembly-progress" class="assembly-progress-fill"></div>
+          </div>
+          <label class="sr-only" for="frame-scrubber">Scrub 126 assembly frames</label>
+          <input id="frame-scrubber" class="frame-scrubber" type="range" min="1" max="126" value="1" />
         </div>
       </div>
     </section>
 
-    <!-- ABOUT & EDUCATION -->
-    <section id="about" class="section container">
+    <!-- SPEC BENTO GRID -->
+    <section id="specs" class="section container" aria-labelledby="specs-heading">
       <div class="section-head reveal">
-        <span class="eyebrow">01 / PROFILE &amp; EDUCATION</span>
-        <h2>Data Science Mind, <span class="gradient-text">Builder's Heart</span></h2>
+        <span class="eyebrow">02 / MODEL &amp; PROFILE SPECIFICATIONS</span>
+        <h2 id="specs-heading">Spec Bento</h2>
+        <p class="section-lead">Verified milestones, research architecture, and technical stack — zero filler.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="glass-card tilt-card reveal">
-          <div class="card-badge">OBJECTIVE</div>
-          <h3>Precision Analytics Meets Explainable Systems</h3>
+      <div class="bento-grid">
+        <!-- Featured Large Card -->
+        <article class="bento-card bento-span-2 reveal">
+          <div class="bento-top">
+            <span class="bento-tag">FLAGSHIP · ONGOING</span>
+            <span class="bento-meta">HEALTHCARE XAI</span>
+          </div>
+          <h3>RetinoXAI — Diabetic Retinopathy Screening Core</h3>
           <p>
-            Fourth-year Integrated M.Sc. Data Science student at <strong>Amrita Vishwa Vidyapeetham</strong>
-            specializing in turning raw, noisy datasets into decision-ready insights using <strong>SQL</strong>,
-            <strong>Python</strong>, and <strong>Power BI</strong>. Passionate about interactive dashboards,
-            real-time visual analytics, and human-verifiable Explainable AI.
+            End-to-end explainable screening architecture combining <strong>FundaQ-8</strong> retinal image quality gating before inference,
+            <strong>Grad-CAM</strong> lesion heatmaps for clinician verification, and a <strong>MATLAB / Simulink</strong> digital-twin dashboard simulating patient arrivals, screening, and review queues.
           </p>
-          <div class="lang-chips">
-            <span class="pill">English · Advanced</span>
-            <span class="pill">Tamil · Fluent</span>
-            <span class="pill">Coimbatore, India</span>
-          </div>
-        </div>
-
-        <div class="glass-card tilt-card reveal">
-          <div class="card-badge">EDUCATION · 2023 – 2028</div>
-          <h3>Amrita Vishwa Vidyapeetham</h3>
-          <p class="edu-degree">Integrated M.Sc. Data Science (Fourth Year)</p>
-          <div class="cgpa-meter">
-            <div class="cgpa-top">
-              <span>Academic Standing</span>
-              <strong>CGPA: 7.24 / 10</strong>
-            </div>
-            <div class="meter-track"><div class="meter-fill" style="--target: 72.4%"></div></div>
-          </div>
-          <p class="edu-note">
-            Core foundations in Linear Algebra, Probability &amp; Statistics, Regression Analysis, Deep Learning, and Data Engineering.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow">02 / FEATURED PROJECTS</span>
-        <h2>AI Workflows &amp; <span class="gradient-text">Interactive Systems</span></h2>
-      </div>
-
-      <div class="projects-grid">
-        <!-- RetinoXAI -->
-        <article class="project-card glass-card tilt-card reveal">
-          <div class="project-top">
-            <span class="project-status ongoing">Ongoing Research</span>
-            <span class="project-year">Healthcare XAI</span>
-          </div>
-          <h3>RetinoXAI — Explainable AI for Diabetic Retinopathy Screening</h3>
-          <p class="project-summary">
-            Research-oriented retinal screening pipeline combining automated image quality gating with visual explainability and digital-twin workflow simulation.
-          </p>
-          <ul class="bullet-list">
-            <li>Integrated <strong>FundaQ-8</strong> retinal image quality assessment to filter poor-quality fundus scans before inference, boosting downstream reliability.</li>
-            <li>Applied <strong>Grad-CAM</strong> explainability heatmaps to spotlight lesion regions so clinicians can inspect and verify model predictions.</li>
-            <li>Built a <strong>MATLAB / Simulink digital-twin dashboard</strong> simulating patient arrivals, automated screening, and clinician review queues.</li>
-          </ul>
-          <div class="tag-row">
-            <span>MATLAB</span><span>Simulink</span><span>Deep Learning</span><span>Explainable AI</span><span>Grad-CAM</span><span>FundaQ-8</span>
+          <div class="spec-chips">
+            <span>MATLAB</span><span>Simulink</span><span>Deep Learning</span><span>Grad-CAM</span><span>FundaQ-8</span>
           </div>
         </article>
 
-        <!-- Curio -->
-        <article class="project-card glass-card tilt-card reveal">
-          <div class="project-top">
-            <span class="project-status award">3rd Place · Hackathon 2026</span>
-            <span class="project-year">July 2026</span>
+        <!-- Hackathon Metric Card -->
+        <article class="bento-card bento-accent reveal">
+          <div class="bento-top">
+            <span class="bento-tag">JULY 2026</span>
           </div>
-          <h3>Curio — AI-Powered Educational Game Generator</h3>
-          <p class="project-summary">
-            Built in 24 hours by Team LLMao to transform any educational topic from a single prompt into a playable, voice-narrated 2D platformer game.
+          <div class="big-stat">3rd</div>
+          <p class="stat-caption"><strong>2nd Runner-Up / 220+ teams</strong> &amp; 177 submissions judged by 20+ experts — built <em>Curio</em> in 24 hours (NitroStack × Amrita Hackathon).</p>
+        </article>
+
+        <!-- Education Metric Card -->
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">2023 – 2028</span>
+          </div>
+          <div class="big-stat">7.24<small>/10</small></div>
+          <p class="stat-caption"><strong>Amrita Vishwa Vidyapeetham</strong><br />Integrated M.Sc. Data Science (Fourth Year) · Coimbatore, India.</p>
+        </article>
+
+        <!-- Curio Project Card -->
+        <article class="bento-card bento-span-2 reveal">
+          <div class="bento-top">
+            <span class="bento-tag">AGENTIC AI · JULY 2026</span>
+            <span class="bento-meta">EDTECH</span>
+          </div>
+          <h3>Curio — Prompt-to-Playable Educational Game Generator</h3>
+          <p>
+            Converts any educational topic from a single prompt into a voice-narrated 2D platformer game using an <strong>AI Agent + MCP</strong> pipeline,
+            custom game physics in <strong>React</strong>, and the <strong>Human Prosody Voice Engine</strong> for natural pacing and emphasis.
           </p>
-          <ul class="bullet-list">
-            <li>Architected an <strong>AI Agent + MCP pipeline</strong> converting lessons into structured game levels, questions, and interactive checkpoints.</li>
-            <li>Engineered the <strong>Human Prosody Voice Engine</strong> for natural pacing and vocal emphasis instead of flat text-to-speech.</li>
-            <li>Powered custom 2D platformer physics in <strong>React</strong>, earning 2nd Runner-Up out of 220+ teams and 177 submissions.</li>
-          </ul>
-          <div class="tag-row">
-            <span>React</span><span>AI Agents</span><span>MCP</span><span>Custom Game Physics</span><span>Human Prosody Voice</span>
+          <div class="spec-chips">
+            <span>React</span><span>AI Agents</span><span>MCP</span><span>Custom Physics</span><span>Human Prosody Voice</span>
+          </div>
+        </article>
+
+        <!-- Conference Card -->
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">CONFERENCE · APR 2026</span>
+          </div>
+          <h3>INNO-GE-BEHS-2K26</h3>
+          <p>Presented <em>“A Real-time Visual Analytics Framework for Industrial Energy Monitoring with Anomaly Detection and Forecast Validation”</em> at PPG Business School.</p>
+        </article>
+
+        <!-- Internship Card -->
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">INTERNSHIP · JUL–AUG 2025</span>
+          </div>
+          <h3>INSPIRE Softech Solutions</h3>
+          <p>AICTE Unified Data Analytics Intern. Applied <strong>Python</strong>, <strong>SQL</strong>, and AI tools to build interactive <strong>Power BI</strong> dashboards for data-driven decisions.</p>
+        </article>
+
+        <!-- Leadership Card -->
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">LEADERSHIP · IIC AMRITA</span>
+          </div>
+          <h3>Student Council &amp; Ideathon</h3>
+          <p><strong>Genesis Ideathon Coordinator</strong>, mentored junior innovators, and completed the Innovation Ambassador Training Program.</p>
+        </article>
+
+        <!-- Stack Bento Cards -->
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">LANGUAGES</span>
+          </div>
+          <div class="spec-chips">
+            <span>Python</span><span>SQL</span><span>MATLAB</span><span>R</span><span>C++</span><span>JavaScript</span>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">ML &amp; AI</span>
+          </div>
+          <div class="spec-chips">
+            <span>Deep Learning</span><span>Explainable AI</span><span>AI Agents</span><span>MCP</span><span>Scikit-learn</span>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-top">
+            <span class="bento-tag">DATA &amp; WEB</span>
+          </div>
+          <div class="spec-chips">
+            <span>Power BI</span><span>MySQL</span><span>Pandas</span><span>NumPy</span><span>Simulink</span><span>React</span><span>Django</span><span>Node.js</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- INTERACTIVE LIVE LABS (RetinoXAI Grad-CAM + Anomaly Analytics + Curio Mini-Game) -->
-    <section id="labs" class="section container">
+    <!-- SIGNAL PIPELINE -->
+    <section id="pipeline" class="section container" aria-labelledby="pipeline-heading">
       <div class="section-head reveal">
-        <span class="eyebrow">03 / INTERACTIVE PLAYGROUND</span>
-        <h2>Experience My Work <span class="gradient-text">In Real Time</span></h2>
+        <span class="eyebrow">03 / END-TO-END ARCHITECTURE</span>
+        <h2 id="pipeline-heading">Signal Pipeline</h2>
+        <p class="section-lead">Click any stage to inspect how raw inputs move through quality gates, modeling, explainability, and deployment.</p>
       </div>
 
-      <div class="labs-grid">
-        <!-- Lab 1: RetinoXAI Grad-CAM & FundaQ-8 Explorer -->
-        <div class="glass-card lab-card reveal">
-          <div class="lab-head">
-            <div>
-              <span class="card-badge">LAB 01 · RETINOXAI</span>
-              <h3>Grad-CAM &amp; FundaQ-8 Gate</h3>
-            </div>
-            <button id="toggle-quality-btn" class="chip-action" type="button">Toggle Scan Quality</button>
-          </div>
-          <p class="lab-desc">Move your cursor across the fundus simulation to sweep the <strong>Grad-CAM</strong> attention lens, or test the <strong>FundaQ-8</strong> pre-inference filter.</p>
-          <div class="retinax-box" id="retinax-box">
-            <canvas id="retinax-canvas" width="380" height="230"></canvas>
-            <div class="retinax-hud">
-              <span id="fundaq-badge" class="hud-ok">FundaQ-8: PASS (0.94)</span>
-              <span id="gradcam-coord">XAI Lens Active</span>
-            </div>
-          </div>
+      <div class="pipeline-wrap reveal">
+        <div class="pipeline-rail" aria-hidden="true">
+          <span class="signal-pulse"></span>
+        </div>
+        <div class="pipeline-stages" role="tablist" aria-label="Signal pipeline stages">
+          <button class="pipe-node active" data-stage="ingest" type="button">
+            <span class="pipe-idx">01</span>
+            <strong>Ingest</strong>
+            <small>SQL · Python · Scans</small>
+          </button>
+          <button class="pipe-node" data-stage="gate" type="button">
+            <span class="pipe-idx">02</span>
+            <strong>Quality Gate</strong>
+            <small>FundaQ-8 · Clean</small>
+          </button>
+          <button class="pipe-node" data-stage="core" type="button">
+            <span class="pipe-idx">03</span>
+            <strong>Model Core</strong>
+            <small>DL · Agents · MCP</small>
+          </button>
+          <button class="pipe-node" data-stage="explain" type="button">
+            <span class="pipe-idx">04</span>
+            <strong>Explain</strong>
+            <small>Grad-CAM · Anomaly</small>
+          </button>
+          <button class="pipe-node" data-stage="decide" type="button">
+            <span class="pipe-idx">05</span>
+            <strong>Decide</strong>
+            <small>Power BI · Twin</small>
+          </button>
         </div>
 
-        <!-- Lab 2: Real-time Industrial Energy Anomaly Monitor -->
-        <div class="glass-card lab-card reveal">
-          <div class="lab-head">
-            <div>
-              <span class="card-badge">LAB 02 · CONFERENCE PAPER</span>
-              <h3>Real-Time Anomaly Telemetry</h3>
-            </div>
-            <button id="inject-anomaly-btn" class="chip-action" type="button">Inject Spike ⚡</button>
-          </div>
-          <p class="lab-desc">Inspired by my <strong>INNO-GE-BEHS-2K26</strong> paper on real-time industrial energy visual analytics and forecast validation.</p>
-          <div class="telemetry-box">
-            <canvas id="telemetry-canvas" width="380" height="200"></canvas>
-            <div class="telemetry-stats">
-              <span>Forecast Error: <strong id="forecast-err">1.8%</strong></span>
-              <span>Status: <strong id="anomaly-status" class="hud-ok">NOMINAL</strong></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lab 3: Mini Curio 2D Platformer -->
-        <div class="glass-card lab-card reveal">
-          <div class="lab-head">
-            <div>
-              <span class="card-badge">LAB 03 · CURIO PREVIEW</span>
-              <h3>Curio Quest Mini-Platformer</h3>
-            </div>
-            <button id="reset-curio-btn" class="chip-action" type="button">Restart ↻</button>
-          </div>
-          <p class="lab-desc">Jump across Data Science checkpoints (<strong>Space / ↑ / Tap Canvas</strong>) in this mini tribute to Curio’s 2D learning engine.</p>
-          <div class="curio-box">
-            <canvas id="curio-canvas" width="380" height="200" tabindex="0"></canvas>
-            <div class="curio-hud">
-              <span>Checkpoints: <strong id="curio-score">0 / 4</strong></span>
-              <span id="curio-msg">Tap or press Space to jump!</span>
-            </div>
-          </div>
+        <div class="pipeline-detail" id="pipeline-detail" aria-live="polite">
+          <span class="bento-tag" id="pipe-detail-tag">STAGE 01 · INGEST</span>
+          <h3 id="pipe-detail-title">Structured Ingestion &amp; Normalization</h3>
+          <p id="pipe-detail-desc">Extracts relational datasets, industrial telemetry, and retinal fundus scans via Python, SQL, and MATLAB pipelines so downstream models receive consistent schemas.</p>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & LEADERSHIP -->
-    <section id="experience" class="section container">
+    <!-- AUTO-TYPING & INTERACTIVE COMMAND FIELD -->
+    <section id="command" class="section container" aria-labelledby="command-heading">
       <div class="section-head reveal">
-        <span class="eyebrow">04 / EXPERIENCE &amp; LEADERSHIP</span>
-        <h2>Where I’ve <span class="gradient-text">Shipped &amp; Led</span></h2>
+        <span class="eyebrow">04 / INTERACTIVE TERMINAL</span>
+        <h2 id="command-heading">Auto-Typing Command Field</h2>
+        <p class="section-lead">Watch automated queries cycle through my profile — or type <code>help</code>, <code>projects</code>, <code>skills</code>, <code>awards</code>, <code>education</code>, or <code>contact</code>.</p>
       </div>
 
-      <div class="timeline">
-        <div class="timeline-item glass-card tilt-card reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-meta">
-            <span class="timeline-date">Jul – Aug 2025 · Remote</span>
-            <span class="timeline-org">INSPIRE Softech Solutions</span>
-          </div>
-          <h3>AICTE Internship — Unified Data Analytics</h3>
-          <p>
-            Applied <strong>Python</strong> and <strong>SQL</strong> for end-to-end data processing and analysis; crafted interactive
-            <strong>Power BI</strong> dashboards and leveraged AI tools to drive evidence-based decisions.
-          </p>
+      <div class="cli-shell reveal">
+        <div class="cli-topbar">
+          <span class="cli-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cli-title">srinitha-xai-core — zsh</span>
+          <button id="cli-autoplay-btn" class="cli-toggle" type="button">Pause Auto-Type</button>
         </div>
 
-        <div class="timeline-item glass-card tilt-card reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-meta">
-            <span class="timeline-date">Campus Leadership · Amrita</span>
-            <span class="timeline-org">Institution’s Innovation Council (IIC)</span>
-          </div>
-          <h3>Student Council Member &amp; Genesis Ideathon Coordinator</h3>
-          <p>
-            Championed innovation, entrepreneurship, and student-led tech initiatives; coordinated campus innovation events including the
-            <strong>Genesis Ideathon</strong>; mentored junior cohorts in shaping startup &amp; project submissions.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow">05 / TECHNICAL ARSENAL</span>
-        <h2>Interactive <span class="gradient-text">Skill Matrix</span></h2>
-      </div>
-
-      <div class="skill-filters reveal" role="tablist" aria-label="Filter skills by category">
-        <button class="filter-btn active" data-filter="all" type="button">All Stack</button>
-        <button class="filter-btn" data-filter="languages" type="button">Languages</button>
-        <button class="filter-btn" data-filter="tools" type="button">Data &amp; BI</button>
-        <button class="filter-btn" data-filter="web" type="button">Web Dev</button>
-        <button class="filter-btn" data-filter="aiml" type="button">AI / ML</button>
-        <button class="filter-btn" data-filter="math" type="button">Math &amp; Stats</button>
-      </div>
-
-      <div id="skills-grid" class="skills-grid reveal"></div>
-    </section>
-
-    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
-    <section id="achievements" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow">06 / ACHIEVEMENTS &amp; CREDENTIALS</span>
-        <h2>Milestones &amp; <span class="gradient-text">Recognitions</span></h2>
-      </div>
-
-      <div class="honors-grid">
-        <div class="glass-card tilt-card reveal honor-highlight">
-          <div class="honor-icon">🏆</div>
-          <span class="card-badge">25–26 JULY 2026 · NITROSTACK × AMRITA</span>
-          <h3>2nd Runner-Up (3rd Place) — Team LLMao</h3>
-          <p>
-            Education &amp; Research Track winner out of <strong>220+ teams</strong> and <strong>177 submissions</strong>, judged by 20+ industry and academic experts for building <em>Curio</em> in 24 hours.
-          </p>
+        <div id="cli-log" class="cli-log" aria-live="polite">
+          <div class="cli-entry system">Connected to Srinitha J · XAI Core Telemetry v4.0. Type <strong>help</strong> for commands.</div>
         </div>
 
-        <div class="glass-card tilt-card reveal">
-          <div class="honor-icon">📊</div>
-          <span class="card-badge">APRIL 2026 · PPG BUSINESS SCHOOL</span>
-          <h3>Conference Presentation — INNO-GE-BEHS-2K26</h3>
-          <p>
-            Presented <em>“A Real-time Visual Analytics Framework for Industrial Energy Monitoring with Anomaly Detection and Forecast Validation.”</em>
-          </p>
-        </div>
-
-        <div class="glass-card tilt-card reveal">
-          <div class="honor-icon">🚀</div>
-          <span class="card-badge">LEADERSHIP · IIC AMRITA</span>
-          <h3>Genesis Ideathon Coordinator</h3>
-          <p>
-            Spearheaded event coordination and mentored junior innovators on problem framing, prototypes, and startup pitches.
-          </p>
-        </div>
-      </div>
-
-      <div class="certs-strip glass-card reveal">
-        <h3>Certifications &amp; Training</h3>
-        <div class="certs-list">
-          <div class="cert-pill">
-            <strong>Unified Data Analytics: Power BI, AI Tools, Python &amp; SQL</strong>
-            <span>AICTE · Aug 2025</span>
-          </div>
-          <div class="cert-pill">
-            <strong>ChatGPT Mastery 2025: Prompt Engineering</strong>
-            <span>Udemy · May 2025</span>
-          </div>
-          <div class="cert-pill">
-            <strong>Innovation Ambassador Training Program</strong>
-            <span>Innovation, Entrepreneurship &amp; Startup Ecosystem</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section container">
-      <div class="contact-card glass-card reveal">
-        <div class="contact-copy">
-          <span class="eyebrow">07 / LET'S COLLABORATE</span>
-          <h2>Ready for Data Science, <span class="gradient-text">AI Engineering &amp; Analytics</span> Roles</h2>
-          <p>
-            Open to internships, research collaborations in Explainable AI, and building playful, data-driven software products.
-          </p>
-          <div class="contact-actions">
-            <button id="copy-email-btn" class="btn btn-primary" type="button" data-magnetic>
-              Copy Email · jsrinitha05@gmail.com
-            </button>
-            <a href="tel:+919952313242" class="btn btn-ghost" data-magnetic>+91 9952313242</a>
-            <a href="mailto:jsrinitha05@gmail.com" class="btn btn-outline" data-magnetic>Send Mail ↗</a>
-          </div>
-          <div class="social-row">
-            <span class="social-chip">LinkedIn: Srinitha J</span>
-            <a href="https://github.com/Srinitha-j" target="_blank" rel="noopener" class="social-chip" style="text-decoration:none;color:var(--accent);">GitHub: @Srinitha-j ↗</a>
-            <span class="social-chip">Coimbatore, India</span>
-          </div>
-        </div>
+        <form id="cli-form" class="cli-input-row" autocomplete="off">
+          <label for="cli-input" class="cli-prompt">srinitha@core:~$</label>
+          <input id="cli-input" type="text" spellcheck="false" placeholder="Watching live command stream... or type here" />
+          <button type="submit" class="cli-send">Run ↵</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer class="site-footer">
-    <p>Crafted for <strong>Srinitha J</strong> · Kinetic Portfolio &amp; Interactive AI Showcase · 2026</p>
+  <!-- CONTACT FOOTER -->
+  <footer id="contact" class="footer container">
+    <div class="footer-inner">
+      <div>
+        <span class="eyebrow">05 / CONNECT</span>
+        <h2>Ready to build verifiable AI &amp; data systems.</h2>
+        <p class="footer-sub">Coimbatore, India · English (Advanced), Tamil (Fluent)</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-primary" href="mailto:jsrinitha05@gmail.com">jsrinitha05@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+919952313242">+91 9952313242</a>
+        <a class="btn btn-ghost" href="https://github.com/Srinitha-j" target="_blank" rel="noopener">GitHub (@Srinitha-j) ↗</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Srinitha J · 126-Frame Scroll-Driven XAI Core Portfolio</p>
   </footer>
 
-  <script defer src="js/heroCanvas.js?v=4"></script>
-  <script defer src="js/widgets.js?v=4"></script>
-  <script defer src="js/main.js?v=4"></script>
+  <script defer src="js/coreAssembly.js?v=10"></script>
+  <script defer src="js/main.js?v=10"></script>
 </body>
 </html>

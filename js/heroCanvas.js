@@ -16,14 +16,17 @@
       this.rot = { x: 0.2, y: 0 };
       this.scrollPct = 0;
 
-      // 5 isometric AI graphical model layers (XAI / Deep Learning core)
+      // 5 isometric AI graphical model layers (RetinoXAI & Agentic AI pipeline)
       this.layers = [
-        { yOff: -98, r: 74, label: 'OUTPUT', nodes: 6 },
+        { yOff: -98, r: 74, label: 'XAI OUT', nodes: 6 },
         { yOff: -49, r: 96, label: 'GRAD-CAM', nodes: 10 },
-        { yOff: 0, r: 114, label: 'ATTN CORE', nodes: 14 },
+        { yOff: 0, r: 114, label: 'ATTN / MCP', nodes: 14 },
         { yOff: 49, r: 96, label: 'CONV', nodes: 10 },
         { yOff: 98, r: 74, label: 'FUNDAQ-8', nodes: 6 },
       ];
+
+      this.cycleOffset = 0;
+      this.pulseUntil = 0;
 
       this.radarAxes = [
         { label: 'Python & SQL', val: 0.94 },
@@ -55,6 +58,11 @@
         });
         box.addEventListener('pointerleave', () => {
           this.pointer.active = false;
+        });
+        box.addEventListener('click', () => {
+          if (this.mode === 'neural-orb') {
+            this.cycleOffset = performance.now();
+          }
         });
       }
 
@@ -113,8 +121,27 @@
       const cy = h / 2;
       const scale = Math.min(w, h) / 360;
 
+      // 7.6s cycle: 0..0.28 discarding/scattering, 0.28..0.60 joining/assembling, 0.60..1.0 locked AI model
+      const elapsed = Math.max(0, now - this.cycleOffset);
+      const phase = (elapsed % 7600) / 7600;
+      const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+      let scatter = 0;
+      let stateLabel = 'LOCKED · XAI + MCP MODEL';
+      if (phase < 0.26) {
+        scatter = easeInOut(phase / 0.26);
+        stateLabel = 'DISCARDING · TOKEN PRUNING';
+      } else if (phase < 0.58) {
+        scatter = 1 - easeInOut((phase - 0.26) / 0.32);
+        stateLabel = 'JOINING · ASSEMBLING CORE';
+      } else {
+        scatter = 0;
+        stateLabel = 'LOCKED · RETINOXAI + MCP';
+      }
+
       const yaw = now * 0.00055 + this.scrollPct * Math.PI * 1.4 + (this.pointer.active ? (this.pointer.x - 0.5) * 1.4 : 0);
-      const explode = this.pointer.active ? Math.abs(this.pointer.y - 0.5) * 24 : 6 * Math.sin(now * 0.0012);
+      const explode = scatter * 38 + (this.pointer.active ? Math.abs(this.pointer.y - 0.5) * 16 : 3 * Math.sin(now * 0.0012));
+      const assembleAlpha = 1 - scatter * 0.65;
 
       // Subtle architectural outer gyroscope rings
       ctx.save();
@@ -122,37 +149,41 @@
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 148 * scale, 52 * scale, Math.sin(yaw * 0.3) * 0.25, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, (148 + scatter * 22) * scale, (52 + scatter * 18) * scale, Math.sin(yaw * 0.3) * 0.25 + scatter * 0.35, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Central vertical inference spine
+      // Central vertical inference spine (fades during discard, locks in when joined)
       ctx.save();
       ctx.strokeStyle = mid;
       ctx.lineWidth = 1.2;
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.5 * assembleAlpha;
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 118 * scale);
-      ctx.lineTo(cx, cy + 118 * scale);
+      ctx.moveTo(cx, cy - (118 + scatter * 24) * scale);
+      ctx.lineTo(cx, cy + (118 + scatter * 24) * scale);
       ctx.stroke();
       ctx.restore();
 
       const allPts = [];
 
-      // Draw 5 isometric wireframe neural plates
+      // Draw 5 isometric wireframe neural plates that discard outward & re-join
       this.layers.forEach((layer, li) => {
-        const ly = cy + (layer.yOff + (li - 2) * explode * 0.45) * scale;
-        const rx = layer.r * scale;
+        const layerSeed = li * 1.91 + 0.7;
+        const driftX = Math.sin(layerSeed * 3.1 + now * 0.0008) * scatter * 44 * scale;
+        const driftY = Math.cos(layerSeed * 2.3 + now * 0.0007) * scatter * 18 * scale;
+        const lcx = cx + driftX;
+        const ly = cy + (layer.yOff + (li - 2) * explode * 0.45) * scale + driftY;
+        const rx = layer.r * (1 - scatter * 0.14) * scale;
         const ry = rx * 0.34;
 
-        // Subtle translucent plate fill
         ctx.save();
+        ctx.globalAlpha = assembleAlpha;
         ctx.fillStyle = fill;
         ctx.strokeStyle = li === 2 ? fg : mid;
         ctx.lineWidth = li === 2 ? 1.5 : 1;
         ctx.beginPath();
-        ctx.ellipse(cx, ly, rx, ry, 0, 0, Math.PI * 2);
+        ctx.ellipse(lcx, ly, rx, ry, scatter * (li - 2) * 0.18, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
@@ -161,35 +192,62 @@
         ctx.lineWidth = 0.8;
         ctx.setLineDash([3, 4]);
         ctx.beginPath();
-        ctx.ellipse(cx, ly, rx * 0.6, ry * 0.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(lcx, ly, rx * 0.6, ry * 0.6, 0, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Layer label when assembled
+        if (scatter < 0.45) {
+          ctx.fillStyle = mid;
+          ctx.globalAlpha = (1 - scatter / 0.45) * 0.85;
+          ctx.font = `600 ${Math.max(8, Math.round(9 * scale))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'left';
+          ctx.fillText(layer.label, lcx + rx + 8 * scale, ly + 3 * scale);
+        }
         ctx.restore();
 
-        // Layer nodes
+        // Layer nodes (discard outward individually, then stream back to join)
         const pts = [];
         for (let i = 0; i < layer.nodes; i++) {
           const a = (i / layer.nodes) * Math.PI * 2 + yaw * (li % 2 === 0 ? 1 : -0.8);
-          const x = cx + Math.cos(a) * rx * 0.88;
-          const y = ly + Math.sin(a) * ry * 0.88;
+          const baseX = lcx + Math.cos(a) * rx * 0.88;
+          const baseY = ly + Math.sin(a) * ry * 0.88;
+
+          const nodeAngle = (i * 2.399 + li * 1.1) + now * 0.0004;
+          const discardR = (58 + ((i * 29 + li * 17) % 65)) * scatter * scale;
+          const x = baseX + Math.cos(nodeAngle) * discardR;
+          const y = baseY + Math.sin(nodeAngle) * discardR * 0.72;
+
           const depth = Math.sin(a);
           pts.push({ x, y, depth });
 
           ctx.save();
           ctx.fillStyle = fg;
-          ctx.globalAlpha = 0.32 + 0.68 * (depth * 0.5 + 0.5);
+          ctx.globalAlpha = (0.35 + 0.65 * (depth * 0.5 + 0.5)) * (1 - scatter * 0.25);
           ctx.beginPath();
           ctx.arc(x, y, (depth > 0 ? 2.6 : 1.7) * scale, 0, Math.PI * 2);
           ctx.fill();
+
+          // Tiny trailing discard vector tick when scattering/joining
+          if (scatter > 0.06) {
+            ctx.strokeStyle = mid;
+            ctx.lineWidth = 0.75;
+            ctx.globalAlpha = scatter * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(baseX, baseY);
+            ctx.stroke();
+          }
           ctx.restore();
         }
         allPts.push(pts);
       });
 
-      // Crisp inter-layer synaptic wireframe edges
+      // Crisp inter-layer synaptic wireframe edges + upward inference pulse when joined
       ctx.save();
       ctx.strokeStyle = mid;
       ctx.lineWidth = 0.7;
-      ctx.globalAlpha = 0.28;
+      ctx.globalAlpha = 0.3 * assembleAlpha;
       for (let li = 0; li < allPts.length - 1; li++) {
         const a = allPts[li];
         const b = allPts[li + 1];
@@ -208,10 +266,20 @@
       ctx.save();
       ctx.strokeStyle = fg;
       ctx.lineWidth = 1.2;
-      ctx.globalAlpha = 0.75;
+      ctx.globalAlpha = 0.78 * assembleAlpha;
       ctx.translate(cx, cy);
-      ctx.rotate(yaw * 0.45);
-      ctx.strokeRect(-11 * scale, -11 * scale, 22 * scale, 22 * scale);
+      ctx.rotate(yaw * 0.45 + scatter * 1.1);
+      const ret = (11 + scatter * 8) * scale;
+      ctx.strokeRect(-ret, -ret, ret * 2, ret * 2);
+      ctx.restore();
+
+      // Subtle monochrome state readout inside viewport
+      ctx.save();
+      ctx.fillStyle = mid;
+      ctx.font = `600 9.5px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(`${stateLabel} · CLICK TO RE-CYCLE`, cx, h - 12);
       ctx.restore();
     }
 
